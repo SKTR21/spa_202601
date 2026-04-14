@@ -1,17 +1,13 @@
-const Card = (
-    {
-        cardHeader = null,
-        cardBody = null,
-        cardFooter = null,
-    }
-)=>{
+import React, { forwardRef } from 'react';
+
+const Card = forwardRef(({ cardHeader, cardBody, cardFooter, className, ...props }, ref) => {
     return (
-        <div className="w-72 shrink-0 flex flex-col rounded-3 text-gray-800 shadow-sm">
+        <div ref={ref} className={className} {...props}>
             {cardHeader}
             {cardBody}
             {cardFooter}
         </div>
-    )
-}
+    );
+});
 
 export default Card;
